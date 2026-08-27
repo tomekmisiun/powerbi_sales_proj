@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16
+    container_name: retail-postgres
+    environment:
+      POSTGRES_DB: retail
+      POSTGRES_USER: powerbi
+      POSTGRES_PASSWORD: powerbi_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./data:/data
+
+volumes:
+  postgres_data:
